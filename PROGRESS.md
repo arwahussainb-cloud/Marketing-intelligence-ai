@@ -68,8 +68,8 @@
 - [x] Download my data (JSON file with account, projects, analyses, lists, prospects) — signed-out request refused (tested)
 - [x] Delete my account: type DELETE + password re-check; deletes everything via cascade
 - [x] Privacy notice page (/privacy, public — tested), linked from sign-up and Account. DRAFT: review before launch
-- [ ] Run database script 005 (delete function)  ← waiting on user
-- [ ] Test download + delete with a throwaway account on iPhone
+- [x] Database script 005 run (tested: signed-out visitors cannot call it)
+- [x] Tested on iPhone: download works; throwaway account deleted and could not sign in again; main account intact (user: "all good")
 
 ## Reminders
 - Vercel Hobby is for non-commercial use: upgrade to Vercel Pro before taking payments.
