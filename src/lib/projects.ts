@@ -30,3 +30,14 @@ export async function listProjects(limit = 100): Promise<ProjectsResult> {
   }
   return { ok: true, projects: data ?? [] };
 }
+
+export async function getProject(id: string): Promise<BusinessProject | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("projects")
+    .select("id,name,website,instagram,industry,location,description,created_at")
+    .eq("id", id)
+    .maybeSingle();
+  return data;
+}

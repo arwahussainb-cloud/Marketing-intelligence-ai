@@ -18,7 +18,8 @@ export default function ProjectForm() {
     <>
       {state?.savedName && (
         <div className="mb-6 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800" role="status">
-          “{state.savedName}” saved. <Link href="/projects" className="font-medium underline">View saved projects</Link>
+          “{state.savedName}” saved.{" "}
+          <Link href={state.savedId ? `/projects/${state.savedId}` : "/projects"} className="font-medium underline">Open it and run the AI analysis →</Link>
         </div>
       )}
       <form ref={formRef} action={action} className="grid gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:grid-cols-2" noValidate>

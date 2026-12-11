@@ -11,7 +11,7 @@ export type NavItem = {
 // section works today, so nothing pretends to work before it does.
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Dashboard", short: "Home", description: "Overview of your projects and activity.", phase: 1, status: "ready" },
-  { href: "/analyzer", label: "Business Analyzer", short: "Analyze", description: "Enter a business and build a research profile.", phase: 2, status: "partial" },
+  { href: "/analyzer", label: "Business Analyzer", short: "Analyze", description: "Enter a business and get an evidence-labelled AI analysis.", phase: 2, status: "partial" },
   { href: "/icp", label: "Ideal Customer Profile", short: "ICP", description: "Evidence-based customer segments with validation steps.", phase: 2, status: "planned" },
   { href: "/opportunities", label: "Marketing Opportunities", short: "Ideas", description: "Ranked growth opportunities by impact, effort, cost and confidence.", phase: 2, status: "planned" },
   { href: "/discovery", label: "Customer Discovery", short: "Discover", description: "Find real, publicly listed prospects from authorised sources.", phase: 3, status: "planned" },

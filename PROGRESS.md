@@ -29,9 +29,26 @@
 ## Next (Phase 1)
 - [x] Code saved to GitHub (arwahussainb-cloud/Marketing-intelligence-ai)
 
+## PHASE 2 — Intelligence
+### Business Intelligence Analyzer (built, not yet tested with real AI)
+- [x] AI model chosen by user: Claude Sonnet 5.5 (API, pay-per-use)
+- [x] Research step: reads the business website (web fetch) + finds competitors (web search, max 5)
+- [x] Report step: fixed 10-section structure; every finding labelled Verified (with link) or Assumption
+- [x] Instagram not accessed (requires login) — reported as unavailable
+- [x] Runs in the background (up to 5 min); page shows live progress
+- [x] Monthly limits per plan (Free 2 / Starter 10 / Professional 40 / Agency 150); admin unlimited
+- [x] Usage history can't be deleted by users (prevents resetting limits)
+- [x] Cost of each run recorded (shown to admin only)
+- [ ] Run database script 003  ← waiting on user
+- [ ] Claude API account + $5 credit + $10 monthly limit + API key in Vercel  ← waiting on user
+- [ ] First real test + measure real cost per analysis
+- [ ] ICP Intelligence
+- [ ] Marketing Opportunity Finder
+
 ## Reminders
 - Vercel Hobby is for non-commercial use: upgrade to Vercel Pro before taking payments.
 - Supabase free projects pause after ~1 week of inactivity.
+- AI cost: re-check plan limits vs. measured cost per analysis before launch.
 - Supabase built-in email only sends a few emails per hour: set up a proper email sender before launch.
 
 ## Later

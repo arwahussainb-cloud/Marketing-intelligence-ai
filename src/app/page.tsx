@@ -2,6 +2,7 @@ import Link from "next/link";
 import DbNotice from "@/components/DbNotice";
 import PageHeader from "@/components/PageHeader";
 import { NAV_ITEMS } from "@/lib/nav";
+import { getUsage } from "@/lib/analyses";
 import { listProjects } from "@/lib/projects";
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
@@ -16,7 +17,7 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
 
 export default async function Dashboard({ searchParams }: PageProps<"/">) {
   const sp = await searchParams;
-  const result = await listProjects();
+  const [result, usage] = await Promise.all([listProjects(), getUsage()]);
   const projects = result.ok ? result.projects : [];
 
   return (
@@ -29,7 +30,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Projects" value={result.ok ? String(projects.length) : "–"} />
-        <Stat label="Analyses" value="0" note="Analyzer: Phase 2" />
+        <Stat label="Analyses" value={String(usage.totalAnalyses)} note={usage.limit === null ? `${usage.used} this month` : `${usage.used}/${usage.limit} this month`} />
         <Stat label="ICPs" value="0" note="Phase 2" />
         <Stat label="Prospects" value="0" note="Phase 3" />
       </div>
@@ -46,7 +47,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
           {projects.slice(0, 5).map((p) => (
             <li key={p.id} className="flex items-center justify-between py-3 text-sm">
               <div>
-                <p className="font-medium">{p.name}</p>
+                <Link href={`/projects/${p.id}`} className="font-medium underline-offset-2 hover:underline">{p.name}</Link>
                 <p className="text-zinc-500">{[p.industry, p.location].filter(Boolean).join(" · ")}</p>
               </div>
               <span className="text-xs text-zinc-400">{new Date(p.created_at).toLocaleDateString("en-IN")}</span>
@@ -74,7 +75,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
 
       <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-5 text-sm">
         <h2 className="font-semibold">Subscription</h2>
-        <p className="mt-2 text-zinc-500">Free plan (development preview). Paid plans are added in Phase 4 — no payments are taken.</p>
+        <p className="mt-2 text-zinc-500">{usage.isAdmin ? "Admin account (no limits)." : `${usage.plan[0].toUpperCase()}${usage.plan.slice(1)} plan.`} Paid plans are added in Phase 4 — no payments are taken.</p>
       </section>
     </>
   );

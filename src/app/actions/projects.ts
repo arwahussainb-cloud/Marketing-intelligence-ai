@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { INDUSTRIES } from "@/lib/industries";
 import { createClient } from "@/lib/supabase/server";
 
-export type ProjectFormState = { error?: string; savedName?: string } | undefined;
+export type ProjectFormState = { error?: string; savedName?: string; savedId?: string } | undefined;
 
 
 function normaliseUrl(v: string): string | null | false {
@@ -40,17 +40,17 @@ export async function createProject(_: ProjectFormState, form: FormData): Promis
   if (description.length > 5000) return { error: "Description is too long (max 5,000 characters)." };
 
   const supabase = await createClient();
-  const { error } = await supabase.from("projects").insert({
+  const { data, error } = await supabase.from("projects").insert({
     name, industry, website, instagram,
     location: get("location") || null,
     description: description || null,
-  });
+  }).select("id").single();
   if (error) {
     if (error.code === "PGRST205" || error.code === "42P01") return { error: "The database isn't set up yet." };
     return { error: "Couldn't save the project. Please try again." };
   }
   revalidatePath("/", "layout");
-  return { savedName: name };
+  return { savedName: name, savedId: data.id };
 }
 
 export async function deleteProject(id: string) {
