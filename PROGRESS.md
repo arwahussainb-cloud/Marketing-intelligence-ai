@@ -60,8 +60,8 @@
 - [x] Guidance shown: only real businesses and public business contacts
 - [x] Database script with per-user security: supabase/migrations/004_prospects.sql
 - [x] Dashboard shows saved prospect count
-- [ ] Run database script 004  ← waiting on user
-- [ ] User check on iPhone
+- [x] Database script 004 run (tested: signed-out visitors blocked from both tables)
+- [x] User check on iPhone: create list, add prospect, remove (user: "all good")
 - [ ] Later: automatic search via an authorised directory/search API (needs user's choice + cost approval)
 
 ## Reminders
