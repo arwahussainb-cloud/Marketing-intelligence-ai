@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
+import { getUsage } from "@/lib/analyses";
 import { getProspectList } from "@/lib/prospects";
 import AddProspectForm from "./AddProspectForm";
 import { DeleteListButton, DeleteProspectButton } from "./DeleteButtons";
@@ -19,8 +20,9 @@ const CONF = { high: "bg-emerald-50 text-emerald-700", medium: "bg-amber-50 text
 
 export default async function ProspectListPage({ params }: PageProps<"/discovery/[listId]">) {
   const { listId } = await params;
-  const loaded = await getProspectList(listId);
+  const [loaded, usage] = await Promise.all([getProspectList(listId), getUsage()]);
   if (!loaded) notFound();
+  const canExport = usage.isAdmin || usage.plan === "agency";
   const { list, prospects } = loaded;
 
   return (
@@ -31,7 +33,16 @@ export default async function ProspectListPage({ params }: PageProps<"/discovery
         <DeleteListButton id={list.id} name={list.name} />
       </div>
 
-      <div className="mb-6"><AddProspectForm listId={list.id} /></div>
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+        <AddProspectForm listId={list.id} />
+        {canExport ? (
+          prospects.length > 0 && (
+            <a href={`/api/prospect-lists/${list.id}/csv`} download className="rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm font-medium">Download CSV</a>
+          )
+        ) : (
+          <p className="rounded-lg bg-zinc-50 px-3 py-2 text-xs text-zinc-500">Spreadsheet export is available on the Agency plan.</p>
+        )}
+      </div>
 
       {prospects.length === 0 && <p className="rounded-2xl border border-dashed border-zinc-300 bg-white p-6 text-sm text-zinc-500">No prospects in this list yet.</p>}
       <div className="grid gap-3">
