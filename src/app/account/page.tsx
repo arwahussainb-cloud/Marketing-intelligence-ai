@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signOut } from "@/app/actions/auth";
 import PageHeader from "@/components/PageHeader";
+import DeleteAccountForm from "./DeleteAccountForm";
 import { getUsage } from "@/lib/analyses";
 import { PLAN_LIMITS, type Plan } from "@/lib/plans";
 import { getUser } from "@/lib/supabase/server";
@@ -68,6 +69,20 @@ export default async function AccountPage() {
       <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-5 text-sm">
         <h2 className="font-semibold">Billing history</h2>
         <p className="mt-2 text-zinc-500">No payments yet.</p>
+      </section>
+
+      <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-5 text-sm">
+        <h2 className="font-semibold">Privacy &amp; your data</h2>
+        <p className="mt-2 text-zinc-600">
+          Your projects and research are private to your account. Read the <Link href="/privacy" className="underline">privacy notice</Link>.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {/* Plain link so the browser downloads the file */}
+          <a href="/api/account/export" download className="rounded-lg border border-zinc-300 px-3 py-2 font-medium">Download my data</a>
+        </div>
+        <div className="mt-4 border-t border-zinc-100 pt-4">
+          <DeleteAccountForm />
+        </div>
       </section>
     </>
   );

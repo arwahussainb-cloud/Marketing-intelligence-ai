@@ -79,3 +79,24 @@ export async function updatePassword(_: FormState, form: FormData): Promise<Form
   if (error) return { error: error.message };
   redirect("/?password=updated");
 }
+
+export async function deleteAccount(_: FormState, form: FormData): Promise<FormState> {
+  if (String(form.get("confirm") ?? "").trim() !== "DELETE") return { error: "Type DELETE (in capitals) to confirm." };
+  const password = String(form.get("password") ?? "");
+  if (!password) return { error: "Please enter your password." };
+
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user?.email) return { error: "Please sign in again." };
+
+  // Re-check the password so a borrowed, already-open phone can't delete the account.
+  const check = await supabase.auth.signInWithPassword({ email: data.user.email, password });
+  if (check.error) return { error: "Incorrect password." };
+
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) {
+    return { error: error.code === "PGRST202" ? "Account deletion isn't set up yet." : "Couldn't delete the account. Please try again." };
+  }
+  await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+  redirect("/login?deleted=1");
+}

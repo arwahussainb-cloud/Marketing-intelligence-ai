@@ -19,6 +19,9 @@ export default function SignupPage() {
         </label>
         <FormNotice state={state} />
         <button disabled={pending} className={buttonClass}>{pending ? "Creating account…" : "Create account"}</button>
+        <p className="text-center text-xs text-zinc-400">
+          By creating an account you agree to how we handle data in our <Link href="/privacy" className="underline">privacy notice</Link>.
+        </p>
         <p className="text-center text-sm text-zinc-500">
           Already have an account? <Link href="/login" className="font-medium text-zinc-900 underline">Sign in</Link>
         </p>

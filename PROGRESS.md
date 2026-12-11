@@ -64,9 +64,17 @@
 - [x] User check on iPhone: create list, add prospect, remove (user: "all good")
 - [ ] Later: automatic search via an authorised directory/search API (needs user's choice + cost approval)
 
+## Privacy controls (built)
+- [x] Download my data (JSON file with account, projects, analyses, lists, prospects) — signed-out request refused (tested)
+- [x] Delete my account: type DELETE + password re-check; deletes everything via cascade
+- [x] Privacy notice page (/privacy, public — tested), linked from sign-up and Account. DRAFT: review before launch
+- [ ] Run database script 005 (delete function)  ← waiting on user
+- [ ] Test download + delete with a throwaway account on iPhone
+
 ## Reminders
 - Vercel Hobby is for non-commercial use: upgrade to Vercel Pro before taking payments.
 - Supabase free projects pause after ~1 week of inactivity.
+- Privacy notice is a draft: have it reviewed (DPDP Act) before taking payments.
 - AI cost: re-check plan limits vs. measured cost per analysis before launch.
 - Supabase built-in email only sends a few emails per hour: set up a proper email sender before launch.
 
