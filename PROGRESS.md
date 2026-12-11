@@ -19,9 +19,12 @@
 - [x] Database script 001 run (tested: signed-out visitors are fully blocked)
 - [x] Permissions script 002 run (tested: signed-out visitors still blocked)
 - [x] Deployed to Vercel (Hobby): https://marketing-intelligence-ai-eight.vercel.app
-- [ ] Tell Supabase the live address (Site URL + Redirect URLs)  ← waiting on user
-- [ ] Test: a real sign-up + email confirmation (needs the app online — Vercel)
-- [ ] Test: user A cannot see user B's projects
+- [x] Supabase Site URL + Redirect URLs set to the live address
+- [x] Live site tested: login protection, wrong password, bad email links, no secret keys in browser code
+- [x] Real sign-up + email confirmation + save project + sign out/in (tested by user on iPhone)
+- [x] Security test: a different user sees 0 projects, can edit 0, sees 0 profiles
+
+## PHASE 1 COMPLETE ✅
 
 ## Next (Phase 1)
 - [x] Code saved to GitHub (arwahussainb-cloud/Marketing-intelligence-ai)
