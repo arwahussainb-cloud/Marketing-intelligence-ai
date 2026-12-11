@@ -39,11 +39,19 @@
 - [x] Monthly limits per plan (Free 2 / Starter 10 / Professional 40 / Agency 150); admin unlimited
 - [x] Usage history can't be deleted by users (prevents resetting limits)
 - [x] Cost of each run recorded (shown to admin only)
-- [ ] Run database script 003  ← waiting on user
-- [ ] Claude API account + $5 credit + $10 monthly limit + API key in Vercel  ← waiting on user
+- [x] Database script 003 run (tested: signed-out visitors blocked)
+- [x] Claude API account + $5 credit + $10 monthly limit (user)
+- [ ] ANTHROPIC_API_KEY not detected by the live app — PAUSED by user ("skip AI for now"). Check name/Production/redeploy in Vercel.
+- [x] When the key is missing, the project page says "AI analysis is paused" instead of failing
 - [ ] First real test + measure real cost per analysis
 - [ ] ICP Intelligence
 - [ ] Marketing Opportunity Finder
+
+## Built while AI is paused
+- [x] Edit project details (owner only, validated, same rules as create)
+- [x] Account & Billing page: email, plan, admin badge, monthly usage bar, change password, sign out
+- [x] Plans shown with proposed prices; clearly marked "payments not switched on yet" — no fake buttons
+- [ ] User check on iPhone: edit a project, open Account page
 
 ## Reminders
 - Vercel Hobby is for non-commercial use: upgrade to Vercel Pro before taking payments.

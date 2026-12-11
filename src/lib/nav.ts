@@ -18,7 +18,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/outreach", label: "Outreach Generator", short: "Outreach", description: "Personalised messages you review and send yourself.", phase: 3, status: "planned" },
   { href: "/strategy", label: "Strategy Builder", short: "Strategy", description: "A business-specific marketing plan with budget and timeline.", phase: 3, status: "planned" },
   { href: "/projects", label: "Saved Projects", short: "Projects", description: "Every business project and its research history.", phase: 1, status: "ready" },
-  { href: "/account", label: "Account & Billing", short: "Account", description: "Your plan, usage and billing.", phase: 4, status: "planned" },
+  { href: "/account", label: "Account & Billing", short: "Account", description: "Your plan, usage and billing.", phase: 4, status: "partial" },
 ];
 
 export const MOBILE_TABS = ["/", "/analyzer", "/projects", "/account"];
