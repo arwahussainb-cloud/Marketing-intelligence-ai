@@ -63,7 +63,7 @@
 - [x] Database script 004 run (tested: signed-out visitors blocked from both tables)
 - [x] User check on iPhone: create list, add prospect, remove (user: "all good")
 - [x] CSV export per list (Agency plan + admin only; others see a plan note). CSV-injection safe, Excel-friendly (tested offline)
-- [ ] User check: download CSV on iPhone
+- [x] User check: CSV downloaded and opened on iPhone (user: "all good")
 - [ ] Later: automatic search via an authorised directory/search API (needs user's choice + cost approval)
 
 ## Privacy controls (built)
