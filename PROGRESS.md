@@ -13,8 +13,9 @@
 - Projects are stored in the browser only (localStorage). Replaced by Supabase in Phase 1.
 
 ## Next (Phase 1)
-- [ ] Connect GitHub so the code is saved permanently  ← waiting on user
-- [ ] Create Supabase project (free) and add login/sign-up/password reset
+- [x] Code saved to GitHub (arwahussainb-cloud/Marketing-intelligence-ai)
+- [ ] Create Supabase project (free)  ← waiting on user
+- [ ] Add login, sign-up and password reset
 - [ ] Move projects into the database with per-user access rules
 - [ ] Deploy to Vercel (free) so the app opens on the iPhone
 
