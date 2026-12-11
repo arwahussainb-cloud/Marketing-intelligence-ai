@@ -1,9 +1,8 @@
-"use client";
-
 import Link from "next/link";
+import DbNotice from "@/components/DbNotice";
 import PageHeader from "@/components/PageHeader";
 import { NAV_ITEMS } from "@/lib/nav";
-import { useProjects } from "@/lib/projects";
+import { listProjects } from "@/lib/projects";
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
@@ -15,15 +14,21 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
   );
 }
 
-export default function Dashboard() {
-  const projects = useProjects();
+export default async function Dashboard({ searchParams }: PageProps<"/">) {
+  const sp = await searchParams;
+  const result = await listProjects();
+  const projects = result.ok ? result.projects : [];
 
   return (
     <>
       <PageHeader title="Dashboard" subtitle="Your marketing intelligence at a glance." />
+      {sp.password === "updated" && (
+        <p role="status" className="mb-6 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">Your password has been updated.</p>
+      )}
+      <DbNotice result={result} />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Projects" value={projects ? String(projects.length) : "–"} />
+        <Stat label="Projects" value={result.ok ? String(projects.length) : "–"} />
         <Stat label="Analyses" value="0" note="Analyzer: Phase 2" />
         <Stat label="ICPs" value="0" note="Phase 2" />
         <Stat label="Prospects" value="0" note="Phase 3" />
@@ -32,21 +37,19 @@ export default function Dashboard() {
       <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-5">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">Recent projects</h2>
-          <Link href="/analyzer" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white">
-            New project
-          </Link>
+          <Link href="/analyzer" className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white">New project</Link>
         </div>
-        {projects && projects.length === 0 && (
+        {result.ok && projects.length === 0 && (
           <p className="mt-4 text-sm text-zinc-500">No projects yet. Start by adding a business.</p>
         )}
         <ul className="mt-4 divide-y divide-zinc-100">
-          {projects?.slice(0, 5).map((p) => (
+          {projects.slice(0, 5).map((p) => (
             <li key={p.id} className="flex items-center justify-between py-3 text-sm">
               <div>
                 <p className="font-medium">{p.name}</p>
                 <p className="text-zinc-500">{[p.industry, p.location].filter(Boolean).join(" · ")}</p>
               </div>
-              <span className="text-xs text-zinc-400">{new Date(p.createdAt).toLocaleDateString()}</span>
+              <span className="text-xs text-zinc-400">{new Date(p.created_at).toLocaleDateString("en-IN")}</span>
             </li>
           ))}
         </ul>
@@ -71,7 +74,7 @@ export default function Dashboard() {
 
       <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-5 text-sm">
         <h2 className="font-semibold">Subscription</h2>
-        <p className="mt-2 text-zinc-500">Development preview — accounts and plans are added in Phase 4. No payments are taken.</p>
+        <p className="mt-2 text-zinc-500">Free plan (development preview). Paid plans are added in Phase 4 — no payments are taken.</p>
       </section>
     </>
   );

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { signOut } from "@/app/actions/auth";
 import { MOBILE_TABS, NAV_ITEMS } from "@/lib/nav";
 
 function isActive(pathname: string, href: string) {
@@ -18,9 +19,21 @@ function StatusDot({ status }: { status: string }) {
   );
 }
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({ children, userEmail }: { children: React.ReactNode; userEmail: string | null }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Signed-out pages (login, sign-up, password reset) get no app navigation.
+  if (!userEmail) return <main className="min-h-dvh bg-zinc-50 px-4 py-6">{children}</main>;
+
+  const account = (
+    <div className="border-t border-zinc-200 pt-3 text-sm">
+      <p className="truncate px-3 text-zinc-500" title={userEmail}>{userEmail}</p>
+      <form action={signOut}>
+        <button className="mt-1 w-full rounded-lg px-3 py-2 text-left text-zinc-600 hover:bg-zinc-100">Sign out</button>
+      </form>
+    </div>
+  );
 
   const nav = (
     <nav className="flex flex-col gap-0.5">
@@ -55,6 +68,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col gap-6 border-r border-zinc-200 bg-white p-4 lg:flex">
         {brand}
         {nav}
+        <div className="mt-auto">{account}</div>
       </aside>
 
       {/* Mobile top bar */}
@@ -73,6 +87,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {menuOpen && (
         <div className="fixed inset-x-0 top-[57px] z-20 border-b border-zinc-200 bg-white p-3 shadow-lg lg:hidden">
           {nav}
+          <div className="mt-2">{account}</div>
         </div>
       )}
 

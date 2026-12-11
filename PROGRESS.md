@@ -9,14 +9,19 @@
 - [x] Saved Projects: list + delete
 - [x] Tested in iPhone 14 browser emulation: all pages load, save/list/delete work, no console errors
 
-## Temporary
-- Projects are stored in the browser only (localStorage). Replaced by Supabase in Phase 1.
+## Accounts & database (built, partly tested)
+- [x] Supabase project created (Mumbai), app connected with the public "publishable" key
+- [x] Sign up, sign in, sign out, forgot password, set new password, email-link handler
+- [x] Every app page requires sign-in (tested: signed-out visitors are sent to /login)
+- [x] Wrong password shows a clear error (tested against real Supabase)
+- [x] Projects now saved in the database instead of the browser
+- [x] Database script with per-user security rules: supabase/migrations/001_profiles_and_projects.sql
+- [ ] Run the database script in Supabase  ← waiting on user
+- [ ] Test: a real sign-up + email confirmation (needs the app online — Vercel)
+- [ ] Test: user A cannot see user B's projects
 
 ## Next (Phase 1)
 - [x] Code saved to GitHub (arwahussainb-cloud/Marketing-intelligence-ai)
-- [ ] Create Supabase project (free)  ← waiting on user
-- [ ] Add login, sign-up and password reset
-- [ ] Move projects into the database with per-user access rules
 - [ ] Deploy to Vercel (free) so the app opens on the iPhone
 
 ## Later

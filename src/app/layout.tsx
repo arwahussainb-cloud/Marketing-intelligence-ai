@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import AppShell from "@/components/AppShell";
+import { getUser } from "@/lib/supabase/server";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -18,11 +20,18 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+async function Shell({ children }: { children: React.ReactNode }) {
+  const user = await getUser();
+  return <AppShell userEmail={user?.email ?? null}>{children}</AppShell>;
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body>
-        <AppShell>{children}</AppShell>
+        <Suspense fallback={<div className="grid min-h-dvh place-items-center text-sm text-zinc-400">Loading…</div>}>
+          <Shell>{children}</Shell>
+        </Suspense>
       </body>
     </html>
   );
