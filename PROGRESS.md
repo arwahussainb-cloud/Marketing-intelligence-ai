@@ -16,7 +16,8 @@
 - [x] Wrong password shows a clear error (tested against real Supabase)
 - [x] Projects now saved in the database instead of the browser
 - [x] Database script with per-user security rules: supabase/migrations/001_profiles_and_projects.sql
-- [ ] Run the database script in Supabase  ← waiting on user
+- [x] Database script 001 run (tested: signed-out visitors are fully blocked)
+- [ ] Run permissions script 002  ← waiting on user
 - [ ] Test: a real sign-up + email confirmation (needs the app online — Vercel)
 - [ ] Test: user A cannot see user B's projects
 
