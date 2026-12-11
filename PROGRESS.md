@@ -51,7 +51,18 @@
 - [x] Edit project details (owner only, validated, same rules as create)
 - [x] Account & Billing page: email, plan, admin badge, monthly usage bar, change password, sign out
 - [x] Plans shown with proposed prices; clearly marked "payments not switched on yet" — no fake buttons
-- [ ] User check on iPhone: edit a project, open Account page
+- [x] User check on iPhone: edit a project, open Account page (user: "all good")
+
+## PHASE 3 — Customer Discovery (manual part, built)
+- [x] Prospect lists (optionally linked to a project); create / open / delete
+- [x] Add prospect: name, website, public business email/phone, location, industry, why they match,
+      source link (required), research date, confidence; remove prospect
+- [x] Guidance shown: only real businesses and public business contacts
+- [x] Database script with per-user security: supabase/migrations/004_prospects.sql
+- [x] Dashboard shows saved prospect count
+- [ ] Run database script 004  ← waiting on user
+- [ ] User check on iPhone
+- [ ] Later: automatic search via an authorised directory/search API (needs user's choice + cost approval)
 
 ## Reminders
 - Vercel Hobby is for non-commercial use: upgrade to Vercel Pro before taking payments.

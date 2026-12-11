@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import { NAV_ITEMS } from "@/lib/nav";
 import { getUsage } from "@/lib/analyses";
 import { listProjects } from "@/lib/projects";
+import { countSavedProspects } from "@/lib/prospects";
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
@@ -17,7 +18,7 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
 
 export default async function Dashboard({ searchParams }: PageProps<"/">) {
   const sp = await searchParams;
-  const [result, usage] = await Promise.all([listProjects(), getUsage()]);
+  const [result, usage, prospectCount] = await Promise.all([listProjects(), getUsage(), countSavedProspects()]);
   const projects = result.ok ? result.projects : [];
 
   return (
@@ -32,7 +33,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
         <Stat label="Projects" value={result.ok ? String(projects.length) : "–"} />
         <Stat label="Analyses" value={String(usage.totalAnalyses)} note={usage.limit === null ? `${usage.used} this month` : `${usage.used}/${usage.limit} this month`} />
         <Stat label="ICPs" value="0" note="Phase 2" />
-        <Stat label="Prospects" value="0" note="Phase 3" />
+        <Stat label="Prospects" value={prospectCount === null ? "–" : String(prospectCount)} note="Saved in lists" />
       </div>
 
       <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-5">
