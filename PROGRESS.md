@@ -17,13 +17,19 @@
 - [x] Projects now saved in the database instead of the browser
 - [x] Database script with per-user security rules: supabase/migrations/001_profiles_and_projects.sql
 - [x] Database script 001 run (tested: signed-out visitors are fully blocked)
-- [ ] Run permissions script 002  ← waiting on user
+- [x] Permissions script 002 run (tested: signed-out visitors still blocked)
+- [x] Deployed to Vercel (Hobby): https://marketing-intelligence-ai-eight.vercel.app
+- [ ] Tell Supabase the live address (Site URL + Redirect URLs)  ← waiting on user
 - [ ] Test: a real sign-up + email confirmation (needs the app online — Vercel)
 - [ ] Test: user A cannot see user B's projects
 
 ## Next (Phase 1)
 - [x] Code saved to GitHub (arwahussainb-cloud/Marketing-intelligence-ai)
-- [ ] Deploy to Vercel (free) so the app opens on the iPhone
+
+## Reminders
+- Vercel Hobby is for non-commercial use: upgrade to Vercel Pro before taking payments.
+- Supabase free projects pause after ~1 week of inactivity.
+- Supabase built-in email only sends a few emails per hour: set up a proper email sender before launch.
 
 ## Later
 - Phase 2: Analyzer AI, ICP, Opportunities · Phase 3: Discovery, Outreach, Strategy
